@@ -43,8 +43,7 @@
     .main {
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-      column-gap: clamp(30px, 5vw, 78px);
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
       padding: clamp(65px, 9vh, 130px) 0;
     }
@@ -65,27 +64,6 @@
       margin: 0;
       color: var(--ink-soft);
       letter-spacing: -.014em;
-    }
-    .horizon {
-      width: 100%;
-      max-width: 580px;
-      justify-self: end;
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      padding: 0;
-    }
-    .horizon-sky {
-      width: 100%;
-      aspect-ratio: 2 / 1;
-      border-radius: 100% 100% 0 0 / 200% 200% 0 0;
-      background: var(--sky);
-    }
-    .horizon-line {
-      width: 100%;
-      aspect-ratio: 240 / 22;
-      margin-top: 8.3333%;
-      background: var(--navy);
     }
     footer {
       border-top: 1px solid var(--line);
@@ -116,21 +94,17 @@
         grid-template-columns: 1fr;
         justify-items: start;
         align-content: center;
-        gap: 48px;
         padding: 60px 0 46px;
       }
       h1 { font-size: clamp(2.9rem, 9.6vw, 5.3rem); margin-bottom: 23px; }
-      .horizon { max-width: 420px; width: 76%; justify-self: center; }
     }
     @media (max-width: 400px) {
       .site { padding-inline: 20px; }
-      .main { gap: 38px; padding-block: 44px 36px; }
-      .horizon { width: 82%; }
+      .main { padding-block: 44px 36px; }
       footer { font-size: .75rem; gap: 8px; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .copy, .horizon { animation: enter .65s ease-out both; }
-      .horizon { animation-delay: .12s; }
+      .copy { animation: enter .65s ease-out both; }
       @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     }
   </style>
@@ -144,10 +118,6 @@
       <div class="copy">
         <h1>Something new is on the horizon.</h1>
         <p class="intro">An independent home for apps, practical design and creative experiments.</p>
-      </div>
-      <div class="horizon" aria-hidden="true">
-        <div class="horizon-sky"></div>
-        <div class="horizon-line"></div>
       </div>
     </main>
     <footer>
