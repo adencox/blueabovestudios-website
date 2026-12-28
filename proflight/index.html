@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <title>ProFlight headset mount | Blue Above Studios</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF7F0'/%3E%3Cpath fill='%2343A2E2' d='M9 34a23 23 0 0 1 46 0Z'/%3E%3Cpath stroke='%230B2545' stroke-width='4.2' d='M9 38h46'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/studio.css?v=gallery">
 </head>
 <body>
   <div class="site">
@@ -22,7 +22,7 @@
         <a href="/contact/">Contact</a>
       </nav>
     </header>
-    <main class="main split">
+    <main class="main product">
       <div class="copy">
         <h1>ProFlight headset mount</h1>
         <p class="intro">I wanted somewhere to put the headset controller on the A320 that kept the controls within reach and the cable out of the way.</p>
@@ -31,6 +31,27 @@
           <a class="button" href="https://www.etsy.com/uk/listing/4650211262/bose-proflight-headset-holder-airbus">View on Etsy ↗</a>
         </div>
       </div>
+      <div class="gallery" aria-label="Mount photos" role="group">
+        <a id="full" href="/proflight/headset.webp"><img id="photo" src="/proflight/headset.webp" alt="ProFlight headset hanging from the mount beneath the controller in an A320 cockpit" fetchpriority="high"></a>
+        <div class="thumbs">
+          <a href="/proflight/headset.webp" aria-label="Show headset view" aria-current="true"><img src="/proflight/headset.webp" alt="ProFlight headset hanging from the mount beneath the controller in an A320 cockpit"></a>
+          <a href="/proflight/controller.webp" aria-label="Show controller view"><img src="/proflight/controller.webp" alt="Close-up of the controller seated in the cradle with the controls exposed"></a>
+          <a href="/proflight/hooks.webp" aria-label="Show hooks view"><img src="/proflight/hooks.webp" alt="Side view of the mount and the two headset hooks beside the cockpit window"></a>
+        </div>
+      </div>
+      <script>
+        const full = document.getElementById('full');
+        const photo = document.getElementById('photo');
+        const thumbs = document.querySelectorAll('.thumbs a');
+        for (const link of thumbs) link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          full.href = photo.src = link.href;
+          photo.alt = link.querySelector('img').alt;
+          thumbs.forEach(item => item.removeAttribute('aria-current'));
+          link.setAttribute('aria-current','true');
+        });
+      </script>
       <div class="details">
         <h2>How it works</h2>
         <p>The mount slides onto the existing headset cable stowage fitting. The cradle keeps the controller accessible, clips on both sides take up spare cable, and two hooks give you somewhere to hang your headset.</p>
@@ -42,7 +63,7 @@
       </div>
     </main>
     <footer>
-      <p>© 2026 Blue Above Studios</p>
+      <p>Blue Above Studios</p>
       <a href="/contact/">Get in touch</a>
     </footer>
   </div>
